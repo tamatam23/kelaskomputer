@@ -58,44 +58,61 @@ export default async function StudentPage({ params }: StudentPageProps) {
   }
 
   return (
-    <main className="min-h-screen flex justify-center py-5 px-4 sm:px-6">
-      <div className="w-full max-w-[430px] flex flex-col gap-4">
-        {/* Navigasi Bar Atas (Kembali ke Pilih Kelas) */}
-        <header className="flex items-center justify-between py-1">
-          <Link
-            href="/"
-            style={{
-              borderColor: 'var(--border)',
-              backgroundColor: 'var(--surface)',
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-[2px] text-xs font-black hover:bg-neutral-100 transition-colors cursor-pointer"
-          >
-            <span>←</span> Pilih Kelas
-          </Link>
+    <div className="student-page">
+      {/* Navigasi Bar Atas (Kembali ke Pilih Kelas) */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginBottom: '16px',
+        }}
+      >
+        <Link
+          href="/"
+          style={{
+            border: '2px solid var(--border)',
+            borderRadius: '999px',
+            backgroundColor: 'var(--surface)',
+            color: 'var(--text)',
+            padding: '6px 14px',
+            fontSize: '12px',
+            fontWeight: 800,
+            textDecoration: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+          }}
+        >
+          <span>←</span> Pilih Kelas
+        </Link>
 
-          <div
-            style={{
-              borderColor: 'var(--border)',
-              backgroundColor: 'var(--yellow)',
-            }}
-            className="px-3 py-1 rounded-full border-[2px] text-[11px] font-black uppercase tracking-wider text-black"
-          >
-            Kelas {microsite.kelas}
-          </div>
-        </header>
-
-        {/* Renderer Seluruh Komponen Sesuai Urutan */}
-        <ComponentRenderer
-          komponens={microsite.komponens as unknown as KomponenItem[]}
-        />
-
-        {/* Footer Note */}
-        <footer className="text-center pt-2 pb-8">
-          <p className="text-xs font-bold text-neutral-500 m-0">
-            Kerjakan dan kumpulkan sebelum ujian ya! 💪
-          </p>
-        </footer>
+        <div
+          style={{
+            border: '2px solid var(--border)',
+            borderRadius: '999px',
+            backgroundColor: 'var(--yellow)',
+            color: '#1A1A1A',
+            padding: '5px 12px',
+            fontSize: '11px',
+            fontWeight: 800,
+            letterSpacing: '0.5px',
+            textTransform: 'uppercase',
+          }}
+        >
+          Kelas {microsite.kelas}
+        </div>
       </div>
-    </main>
+
+      {/* Renderer Seluruh Komponen Sesuai Urutan */}
+      <ComponentRenderer
+        komponens={microsite.komponens as unknown as KomponenItem[]}
+      />
+
+      {/* Footer Note */}
+      <div className="student-footer-note">
+        Kerjakan dan kumpulkan sebelum ujian ya! 💪
+      </div>
+    </div>
   )
 }
