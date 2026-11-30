@@ -1,69 +1,95 @@
-import Image from "next/image";
+import React from 'react'
+import Link from 'next/link'
+import db from '@/lib/db'
+import ClassSelector, { PublishedMicrosite } from '@/components/ClassSelector'
 
-export default function Home() {
+export const dynamic = 'force-dynamic'
+
+export default async function HomePage() {
+  let microsites: PublishedMicrosite[] = []
+
+  try {
+    microsites = await db.microsite.findMany({
+      where: {
+        status: 'published',
+      },
+      select: {
+        id: true,
+        judul: true,
+        kelas: true,
+        slug: true,
+        diupdateAt: true,
+        publishedAt: true,
+      },
+      orderBy: {
+        publishedAt: 'desc',
+      },
+    })
+  } catch (err) {
+    console.error('Error loading microsites for homepage:', err)
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="min-h-screen flex justify-center py-6 px-4 sm:px-6">
+      <div className="w-full max-w-[430px] flex flex-col gap-4">
+        {/* Hero Card Utama */}
+        <section
+          style={{
+            borderColor: 'var(--border)',
+            backgroundColor: 'var(--surface)',
+          }}
+          className="rounded-[24px] border-[2.5px] p-5 sm:p-6 text-center relative overflow-hidden"
+        >
+          {/* Badge Atas */}
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-[2px] border-black text-[11px] font-black uppercase tracking-wider bg-amber-300 text-black mb-3">
+            <span>✨</span> Portal Latihan Ujian
+          </div>
+
+          <h1 className="text-2xl sm:text-[26px] font-black tracking-tight leading-tight text-neutral-900 dark:text-neutral-50 mb-2">
+            Latihan Komputer
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-xs sm:text-[13.5px] font-medium text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-[340px] mx-auto">
+            Yuk pilih kelasmu untuk melihat panduan tugas, video tutorial, dan mengunduh file latihan praktikum! 👇
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        </section>
+
+        {/* Grid 2x2 Navigasi Kelas */}
+        <section>
+          <ClassSelector microsites={microsites} />
+        </section>
+
+        {/* Kartu Petunjuk Siswa */}
+        <section
+          style={{
+            borderColor: 'var(--border)',
+            backgroundColor: 'var(--surface)',
+          }}
+          className="rounded-[22px] border-[2.5px] p-4 sm:p-5 text-left"
+        >
+          <div className="text-[11px] font-extrabold uppercase tracking-wider text-neutral-500 mb-1.5">
+            CARA BELAJAR DARI RUMAH
+          </div>
+          <ul className="text-xs sm:text-[13px] font-medium text-neutral-700 dark:text-neutral-300 space-y-1.5 pl-4 list-disc">
+            <li>Pilih kelasmu di atas sesuai jenjang kelas saat ini.</li>
+            <li>Simak gambar contoh soal dan video tutorialnya.</li>
+            <li>Klik tombol kuning untuk <strong>download file latihan</strong> langsung ke komputermu.</li>
+            <li>Selesaikan latihan dan kumpulkan tepat waktu.</li>
+          </ul>
+        </section>
+
+        {/* Footer & Link Guru */}
+        <footer className="text-center pt-2 pb-6 flex flex-col items-center gap-2">
+          <p className="text-xs font-semibold text-neutral-500">
+            Dipersiapkan oleh Guru Komputer · Tanpa perlu login 💪
+          </p>
+          <Link
+            href="/admin/login"
+            className="text-[11px] font-bold text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 underline underline-offset-2 transition-colors"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+            Akses Panel Guru / Admin
+          </Link>
+        </footer>
+      </div>
+    </main>
+  )
 }
