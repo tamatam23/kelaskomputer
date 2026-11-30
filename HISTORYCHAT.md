@@ -362,7 +362,9 @@ kelaskomputer/
 2. ✅ Design system selesai (Design.md)
 3. ✅ Mockup HTML tersedia (siswa + admin)
 4. ✅ SOP Fondasi dijalankan & build terverifikasi lulus
-5. ⏳ **NEXT:** User memasukkan credential Neon DB ke `.env` & membuat repo GitHub
-6. 🔜 Jalankan `pnpm db:push` (sinkronkan tabel `users`, `microsites`, `komponen` ke Neon)
-7. 🔜 Jalankan `/impeccable init` → buat `PRODUCT.md`
-8. 🔜 Mulai slicing: Homepage → Halaman Siswa → Panel Admin → Editor Komponen
+5. ✅ Database Neon disinkronkan & Repo GitHub terhubung
+6. ✅ Inisialisasi Impeccable context (`PRODUCT.md`)
+7. ✅ **Homepage "Pilih Kelas" (`/`) & API route `/api/public/microsites` selesai diimplementasikan & di-push ke GitHub**
+8. ⏳ **NEXT:** Slicing Halaman Siswa (`/s/[slug]`) dengan dynamic component renderer (Hero, Gambar, Video YouTube, Deskripsi, Tombol download)
+9. 🔜 Panel Admin Dashboard (`/admin`) & Auth Guru
+10. 🔜 Microsite Builder & Component Editor (`/admin/microsites/[id]`)
