@@ -356,15 +356,20 @@ kelaskomputer/
 
 ---
 
-## 🗺️ Langkah Selanjutnya (State Saat Ini)
+## 🗺️ Status Proyek Terkini (Semua Modul Inti Berhasil Dibangun!)
 
-1. ✅ PRD selesai dan disepakati
-2. ✅ Design system selesai (Design.md)
-3. ✅ Mockup HTML tersedia (siswa + admin)
-4. ✅ SOP Fondasi dijalankan & build terverifikasi lulus
-5. ✅ Database Neon disinkronkan & Repo GitHub terhubung
-6. ✅ Inisialisasi Impeccable context (`PRODUCT.md`)
-7. ✅ **Homepage "Pilih Kelas" (`/`) & API route `/api/public/microsites` selesai diimplementasikan & di-push ke GitHub**
-8. ⏳ **NEXT:** Slicing Halaman Siswa (`/s/[slug]`) dengan dynamic component renderer (Hero, Gambar, Video YouTube, Deskripsi, Tombol download)
-9. 🔜 Panel Admin Dashboard (`/admin`) & Auth Guru
-10. 🔜 Microsite Builder & Component Editor (`/admin/microsites/[id]`)
+1. ✅ PRD selesai dan disepakati (`PRD_Microsite_Builder...md`)
+2. ✅ Design system selesai (`Design.md`)
+3. ✅ Mockup HTML pixel-level dipelajari (Siswa: playful outline, Admin: sharp utilitarian)
+4. ✅ SOP Fondasi dijalankan & build terverifikasi lulus (Next.js 16 + Prisma 6 + Tailwind 4)
+5. ✅ Database Neon Postgres disinkronkan via `pnpm db:push` (`users`, `microsites`, `komponen`)
+6. ✅ Repo GitHub terhubung & sinkron: `https://github.com/tamatam23/kelaskomputer`
+7. ✅ Inisialisasi Impeccable context (`PRODUCT.md`)
+8. ✅ **Homepage "Pilih Kelas" (`/`)** & API route `GET /api/public/microsites`
+9. ✅ **Halaman Publik Siswa (`/s/[slug]`)** & API route `GET /api/public/microsite/[slug]` dengan dynamic component renderer (Hero, Teks, Deskripsi, Gambar, Video YouTube, Tombol force-download, Divider) + Custom 404 page
+10. ✅ **Autentikasi Guru/Admin (`iron-session` + `bcryptjs`)**: `POST /api/auth/login`, `POST /api/auth/logout`, halaman `/admin/login`
+11. ✅ **Dashboard Admin (`/admin`)**: 4 KPI card terhubung database riil, SVG charts (Aktivitas Publish & Microsite per Kelas), daftar microsite terkini
+12. ✅ **Manajemen Microsite (`/admin/microsites` & `/admin/microsites/new`)**: filter kelas/status/pencarian, form buat baru dengan auto-slug
+13. ✅ **Live Component Builder Editor (`/admin/microsites/[id]`)**: CRUD komponen (7 tipe), drag-reorder urutan, toggle tampil/sembunyi, modal edit konten, dan live mobile phone simulator 430px real-time
+14. ✅ **Semua build produksi lulus (Exit code 0)** dan seluruh commit telah di-push ke GitHub.
+
