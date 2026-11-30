@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client'
+import bcrypt from 'bcryptjs'
 
 const prisma = new PrismaClient()
 
@@ -6,12 +7,17 @@ async function main() {
   console.log('Seeding demo data into Neon DB...')
 
   // 1. Buat / Update user demo admin
+  // Password default: admin123
+  const passwordHash = await bcrypt.hash('admin123', 10)
   const user = await prisma.user.upsert({
     where: { username: 'admin' },
-    update: {},
+    update: {
+      passwordHash,
+      namaLengkap: 'Bapak Tama, S.Kom',
+    },
     create: {
       username: 'admin',
-      passwordHash: '$2a$10$mockpasswordhashforadmin', // placeholder
+      passwordHash,
       namaLengkap: 'Bapak Tama, S.Kom',
       role: 'admin',
     },
