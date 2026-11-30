@@ -258,10 +258,12 @@ CREATE INDEX ON komponen(microsite_id, urutan);
 - [x] **Tahap 4:** Git branch di-rename ke `main`, initial foundation commit dibuat (`feat: initialize kelaskomputer foundation...`). Working tree clean.
 - [x] **Tahap 5:** Impeccable (4.12.0) & Emil Kowalski (20 design & motion skills) berhasil diinstall di `.agents/skills/`.
 - [x] **Tahap 6:** Verifikasi build produksi via `pnpm build --webpack` **LULUS (Exit code 0)**.
-- [ ] **Langkah Lanjutan (Menunggu Input User):**
-  - [ ] Tambahkan remote GitHub dan push ke repo (`git remote add origin <url>` & `git push -u origin main`)
-  - [ ] Isi `DATABASE_URL` & `DATABASE_URL_UNPOOLED` di `.env` dari console Neon, lalu jalankan `pnpm db:push`
-  - [ ] Sambungkan ke Vercel dan pasang Environment Variables
+- [x] **Tahap Tambahan Selesai:**
+  - [x] Remote GitHub ditambahkan & push berhasil (`https://github.com/tamatam23/kelaskomputer`)
+  - [x] Skema Prisma disinkronkan ke Neon DB via `pnpm db:push` (`users`, `microsites`, `komponen` aktif)
+- [ ] **Langkah Selanjutnya:**
+  - [ ] Sambungkan ke Vercel dan pasang Environment Variables (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`)
+  - [ ] Inisialisasi Impeccable context (`PRODUCT.md`) & mulai slicing UI
 
 ---
 
@@ -335,7 +337,7 @@ kelaskomputer/
 
 | Item | Value |
 |---|---|
-| GitHub Repo | `https://github.com/tamatam23/[nama-repo]` ← ISI |
+| GitHub Repo | `https://github.com/tamatam23/kelaskomputer` |
 | Vercel URL | `https://[nama-proyek].vercel.app` ← ISI |
 | Neon Console | `https://console.neon.tech` ← login pakai akun Tama |
 | `DATABASE_URL` | Lihat `.env` (jangan tulis di sini) |
