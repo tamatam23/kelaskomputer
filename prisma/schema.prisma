@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+// ─── Akun guru/admin ───────────────────────────────────────────────────────
+model User {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  username     String      @unique
+  passwordHash String      @map("password_hash")
+  namaLengkap  String?     @map("nama_lengkap")
+  role         String      @default("guru") // 'admin' | 'guru'
+  dibuatAt     DateTime    @default(now()) @map("dibuat_at") @db.Timestamptz
+
+  microsites   Microsite[]
+
+  @@map("users")
+}
+
+// ─── Satu microsite = satu halaman latihan ─────────────────────────────────
+model Microsite {
+  id          String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  judul       String
+  kelas       String      // '3' | '4' | '5' | '6'
+  slug        String      @unique
+  status      String      @default("draft") // 'draft' | 'published'
+  dibuatOleh  String?     @map("dibuat_oleh") @db.Uuid
+  dibuatAt    DateTime    @default(now()) @map("dibuat_at") @db.Timestamptz
+  diupdateAt  DateTime?   @map("diupdate_at") @db.Timestamptz
+  publishedAt DateTime?   @map("published_at") @db.Timestamptz
+
+  user        User?       @relation(fields: [dibuatOleh], references: [id])
+  komponens   Komponen[]
+
+  @@index([slug])
+  @@map("microsites")
+}
+
+// ─── Komponen isi microsite ─────────────────────────────────────────────────
+model Komponen {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  micrositeId String    @map("microsite_id") @db.Uuid
+  urutan      Int
+  tipe        String    // 'hero' | 'teks' | 'gambar' | 'video' | 'tombol' | 'divider'
+  konten      Json      // JSONB — fleksibel per tipe komponen
+  tampil      Boolean   @default(true)
+
+  microsite   Microsite @relation(fields: [micrositeId], references: [id], onDelete: Cascade)
+
+  @@index([micrositeId, urutan])
+  @@map("komponen")
+}
