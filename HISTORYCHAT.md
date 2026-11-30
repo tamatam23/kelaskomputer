@@ -10,7 +10,7 @@
 
 **Nama Proyek:** Microsite Builder Latihan Ujian
 **Pemilik:** tamatam23 (Tama)
-**Status Saat Ini:** ⏳ Tahap Perencanaan — Fondasi belum dibuat, belum ada kode sama sekali
+**Status Saat Ini:** ✅ Fondasi Proyek Selesai & Terverifikasi (Build Lulus, Git Bersih) — Menunggu Input Repo & Neon DB dari User
 **Tujuan Bisnis:** Dijual per sekolah (per-instance deployment), bukan SaaS multi-tenant terpusat.
 
 ### Apa ini?
@@ -250,17 +250,18 @@ CREATE INDEX ON komponen(microsite_id, urutan);
 
 ---
 
-## 📋 SOP Fondasi Proyek (Ikuti Skill `fullstack-nextjs-foundation`)
+## 📋 Status Eksekusi Fondasi Proyek (SOP `fullstack-nextjs-foundation`)
 
-Fondasi **BELUM** dijalankan. Harus dikerjakan berurutan:
-
-- [ ] **Tahap 1:** Scaffold Next.js → hapus Google Fonts → setup `pnpm-workspace.yaml`
-- [ ] **Tahap 2:** Install Prisma + Neon → buat `schema.prisma` + `src/lib/db.ts` + `.env` → push skema
-- [ ] **Tahap 3:** Buat `vercel.json` → deploy ke Vercel + env vars
-- [ ] **Tahap 4:** Git init → remote GitHub → commit awal → push
-- [ ] **Tahap 5:** Install Impeccable + Emil Kowalski Skills → commit
-- [ ] **Tahap 6:** Verifikasi akhir (build lulus, DB sync, git bersih)
-- [ ] **Tahap 7:** Update `HISTORYCHAT.md` ini dengan URL GitHub, Vercel, Neon
+- [x] **Tahap 1:** Scaffold Next.js 16.4.6, React 19.3.0, Tailwind 4.3.3, TypeScript 5.9.3 → Google Fonts dibersihkan dari `layout.tsx` → `pnpm-workspace.yaml` diatur untuk Prisma & esbuild.
+- [x] **Tahap 2:** Pasang Prisma ORM 6.19.3 (aman dari breaking changes v7/v8) → `schema.prisma` (User, Microsite, Komponen) + singleton `src/lib/db.ts` + `.env` & `.env.example` + script DB di `package.json`. Prisma Client ter-generate (`✔ Generated Prisma Client (v6.19.3)`).
+- [x] **Tahap 3:** Buat `vercel.json` dan pastikan script `"postinstall": "prisma generate"` aktif di `package.json`.
+- [x] **Tahap 4:** Git branch di-rename ke `main`, initial foundation commit dibuat (`feat: initialize kelaskomputer foundation...`). Working tree clean.
+- [x] **Tahap 5:** Impeccable (4.12.0) & Emil Kowalski (20 design & motion skills) berhasil diinstall di `.agents/skills/`.
+- [x] **Tahap 6:** Verifikasi build produksi via `pnpm build --webpack` **LULUS (Exit code 0)**.
+- [ ] **Langkah Lanjutan (Menunggu Input User):**
+  - [ ] Tambahkan remote GitHub dan push ke repo (`git remote add origin <url>` & `git push -u origin main`)
+  - [ ] Isi `DATABASE_URL` & `DATABASE_URL_UNPOOLED` di `.env` dari console Neon, lalu jalankan `pnpm db:push`
+  - [ ] Sambungkan ke Vercel dan pasang Environment Variables
 
 ---
 
@@ -358,7 +359,8 @@ kelaskomputer/
 1. ✅ PRD selesai dan disepakati
 2. ✅ Design system selesai (Design.md)
 3. ✅ Mockup HTML tersedia (siswa + admin)
-4. ✅ SOP Fondasi dipahami (skill `fullstack-nextjs-foundation`)
-5. ⏳ **NEXT:** Jalankan SOP Tahap 1–7 untuk membangun fondasi proyek
-6. 🔜 Setelah fondasi: jalankan `/impeccable init` → buat `PRODUCT.md`
-7. 🔜 Mulai slicing: Homepage → Halaman Siswa → Panel Admin → Editor Komponen
+4. ✅ SOP Fondasi dijalankan & build terverifikasi lulus
+5. ⏳ **NEXT:** User memasukkan credential Neon DB ke `.env` & membuat repo GitHub
+6. 🔜 Jalankan `pnpm db:push` (sinkronkan tabel `users`, `microsites`, `komponen` ke Neon)
+7. 🔜 Jalankan `/impeccable init` → buat `PRODUCT.md`
+8. 🔜 Mulai slicing: Homepage → Halaman Siswa → Panel Admin → Editor Komponen
